@@ -780,9 +780,9 @@ if(!window.sheetEndpoint){
 if(window.sheetEndpoint){
   document.body.classList.add('pending');
   find('#sync').hidden=false;
-  fetch(window.sheetEndpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)})
-    .then(r=>r.json()).then(data=>{display(data);document.body.classList.remove('pending');find('#sync').hidden=true})
-    .catch(()=>{find('#sync').textContent='最新情報を取得できませんでした。時間をおいて再読み込みしてください。'});
+  (window.loadStore ? loadStore() : fetch(window.sheetEndpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)}).then(r=>r.json()))
+    .then(data=>{display(data);document.body.classList.remove('pending');find('#sync').hidden=true})
+    .catch(e=>{console.error(e);find('#sync').textContent='最新情報を取得できませんでした。時間をおいて再読み込みしてください。'});
 }
 const defaults=['header a','nav','article','aside','#menu h2','#menu small','footer h2','footer p','body>summary'].map(selector=>[selector,find(selector).cloneNode(true)]);
 function showShop(){
