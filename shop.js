@@ -17,7 +17,7 @@ function cafePhotos(){
 }
 let exportModules;
 function loadExport(){
-  if(!exportModules)exportModules=Promise.all(['jszip.min.js','export.js'].map(src=>new Promise((resolve,reject)=>{
+  if(!exportModules)exportModules=Promise.all(['jszip.min.js','export.js?v=intake2'].map(src=>new Promise((resolve,reject)=>{
     const script=document.createElement('script');
     script.src=src;
     script.onload=resolve;
@@ -817,7 +817,7 @@ if(!window.sheetEndpoint){
     label.prepend(check);
     box.append(label);
   }
-  const save=element('button','↓ 管理シートを出力（Excel）');
+  const save=element('button','↓ 入力フォームを出力（Excel）');
   save.id='export';
   const status=element('output','Google スプレッドシートで開けます');
   panel.append(box,save,status);
@@ -834,7 +834,7 @@ if(!window.sheetEndpoint){
   syncFlags();
   save.onclick=async()=>{
     save.disabled=true;
-    try{status.textContent='シートを準備中…';await loadExport();await exportSheet();status.textContent='出力しました。店舗情報と商品は見本です。'}
+    try{status.textContent='シートを準備中…';await loadExport();await exportSheet();status.textContent='出力しました。黄色い欄にご入力ください。'}
     catch(err){console.error(err);status.textContent='出力に失敗しました。再読み込みしてください。'}
     finally{save.disabled=false}
   };
